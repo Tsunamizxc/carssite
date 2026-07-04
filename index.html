@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СТО Гараж 47 — ремонт и обслуживание авто</title>
+  <meta name="description" content="СТО Гараж 47: диагностика, ТО, ремонт двигателя и ходовой. Москва, ул. Промышленная, 47. Звоните: +7 (999) 123-45-67">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1c1b19;
+  --bg-card: #262422;
+  --cream: #f0ebe3;
+  --cream-dim: #b8b0a4;
+  --rust: #c45c26;
+  --rust-light: #e07840;
+  --olive: #5a6b4a;
+  --border: #3a3835;
+  --font-head: 'Rubik', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--cream);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, iframe {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin-inline: auto;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(28, 27, 25, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.logo__mark {
+  background: var(--rust);
+  color: var(--cream);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  margin-left: auto;
+}
+
+.nav a {
+  font-size: 0.9rem;
+  color: var(--cream-dim);
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--cream);
+}
+
+.header__phone {
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--rust-light);
+  white-space: nowrap;
+}
+
+.header__phone:hover {
+  color: var(--cream);
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cream);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.burger.is-open span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.burger.is-open span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 5rem 0 6rem;
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: start;
+}
+
+.hero__tag {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--olive);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.hero__lead {
+  color: var(--cream-dim);
+  max-width: 42ch;
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border-radius: 6px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn--primary {
+  background: var(--rust);
+  color: var(--cream);
+}
+
+.btn--primary:hover {
+  background: var(--rust-light);
+}
+
+.btn--ghost {
+  border: 1px solid var(--border);
+  color: var(--cream-dim);
+}
+
+.btn--ghost:hover {
+  border-color: var(--cream-dim);
+  color: var(--cream);
+}
+
+.btn--wide {
+  width: 100%;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.hours-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.75rem;
+  min-width: 220px;
+}
+
+.hours-card__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cream-dim);
+  margin-bottom: 0.75rem;
+}
+
+.hours-card__time {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.hours-card hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+.hours-card__addr {
+  color: var(--cream-dim);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.hero__stripe {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--rust),
+    var(--rust) 12px,
+    var(--bg) 12px,
+    var(--bg) 24px
+  );
+}
+
+/* Section head */
+.section-head {
+  margin-bottom: 2.5rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-head p {
+  color: var(--cream-dim);
+  max-width: 50ch;
+}
+
+/* Services */
+.services {
+  padding: 5rem 0;
+  background: var(--bg-card);
+}
+
+.services__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.service {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  background: var(--bg);
+  transition: background 0.2s;
+}
+
+.service:hover {
+  background: #222120;
+}
+
+.service__num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--rust);
+  opacity: 0.6;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.service h3 {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.service p {
+  color: var(--cream-dim);
+  font-size: 0.9rem;
+}
+
+/* About */
+.about {
+  padding: 5rem 0;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.about__points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about__points li {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--olive);
+  color: var(--cream-dim);
+}
+
+.about__points strong {
+  color: var(--cream);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.about__quote {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  font-style: italic;
+}
+
+.about__quote p {
+  font-size: 1.15rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.about__quote cite {
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+}
+
+/* Contacts */
+.contacts {
+  padding: 5rem 0;
+  background: var(--bg-card);
+}
+
+.contacts__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.contacts h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+address {
+  font-style: normal;
+}
+
+.contacts__item {
+  margin-bottom: 1.25rem;
+}
+
+.contacts__item span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cream-dim);
+  margin-bottom: 0.25rem;
+}
+
+.contacts__item a {
+  color: var(--rust-light);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.contacts__item a:hover {
+  color: var(--cream);
+}
+
+.contacts__item small {
+  color: var(--cream-dim);
+}
+
+.contacts__map {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.contacts__map iframe {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  filter: grayscale(30%) contrast(1.1);
+}
+
+.map-link {
+  display: block;
+  text-align: center;
+  padding: 0.75rem;
+  background: var(--bg);
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+  transition: color 0.2s;
+}
+
+.map-link:hover {
+  color: var(--cream);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0;
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--cream-dim);
+}
+
+.footer a:hover {
+  color: var(--cream);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 57px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    flex-direction: column;
+    padding: 1.5rem 4vw;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s, opacity 0.3s;
+    margin-left: 0;
+  }
+
+  .nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .header__phone {
+    display: none;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__aside {
+    order: -1;
+  }
+
+  .about__grid,
+  .contacts__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <span class="logo__mark">47</span>
+        <span class="logo__text">Гараж</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#services">Работы</a>
+        <a href="#about">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="tel:+79991234567" class="header__phone">+7 (999) 123-45-67</a>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__tag">С 2011 года · без выходных</p>
+          <h1>Чиним машины<br>как для себя</h1>
+          <p class="hero__lead">
+            Небольшая мастерская на Промышленной. Без лишних слов —
+            смотрим, называем цену, делаем. Запчасти подберём сами.
+          </p>
+          <div class="hero__actions">
+            <a href="tel:+79991234567" class="btn btn--primary">Позвонить</a>
+            <a href="#services" class="btn btn--ghost">Что делаем</a>
+          </div>
+        </div>
+        <div class="hero__aside">
+          <div class="hours-card">
+            <p class="hours-card__label">Режим работы</p>
+            <p class="hours-card__time">Пн–Сб: 8:00 – 20:00</p>
+            <p class="hours-card__time">Вс: 9:00 – 17:00</p>
+            <hr>
+            <p class="hours-card__addr">ул. Промышленная, 47<br>въезд со двора</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero__stripe" aria-hidden="true"></div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Чем занимаемся</h2>
+          <p>Всё, что нужно обычному автомобилю — от замены масла до капитального ремонта.</p>
+        </div>
+        <ul class="services__list">
+          <li class="service"><span class="service__num">01</span><div><h3>Диагностика</h3><p>Компьютерная и механическая. Найдём причину, а не просто погасим лампочку.</p></div></li>
+          <li class="service"><span class="service__num">02</span><div><h3>Техобслуживание</h3><p>Замена масла, фильтров, свечей, жидкостей. По регламенту или по факту.</p></div></li>
+          <li class="service"><span class="service__num">03</span><div><h3>Двигатель и трансмиссия</h3><p>Ремонт мотора, сцепление, коробка, ремень/цепь ГРМ.</p></div></li>
+          <li class="service"><span class="service__num">04</span><div><h3>Ходовая и тормоза</h3><p>Стойки, рычаги, сайлентблоки, колодки, диски, суппорты.</p></div></li>
+          <li class="service"><span class="service__num">05</span><div><h3>Шиномонтаж</h3><p>Сезонная переобувка, балансировка, ремонт проколов.</p></div></li>
+          <li class="service"><span class="service__num">06</span><div><h3>Электрика</h3><p>Проводка, генератор, стартер, датчики, фары, сигнализация.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__text">
+          <h2>Почему к нам едут</h2>
+          <ul class="about__points">
+            <li><strong>Говорим честно</strong> — если ремонт не окупится, скажем сразу.</li>
+            <li><strong>Не навязываем</strong> — меняем только то, что реально нужно.</li>
+            <li><strong>Можно стоять рядом</strong> — покажем, что сломалось, на подъёмнике.</li>
+            <li><strong>Свои запчасти — ок</strong> — ставим ваши, берём только за работу.</li>
+          </ul>
+        </div>
+        <blockquote class="about__quote">
+          <p>«Приехал с троящим мотором, уехал через день. Цена как обещали, без сюрпризов.»</p>
+          <cite>— Алексей, Toyota Camry</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+      <div class="container">
+        <div class="contacts__grid">
+          <div class="contacts__info">
+            <h2>Как нас найти</h2>
+            <address>
+              <p class="contacts__item"><span>Адрес</span>г. Москва, ул. Промышленная, 47<br><small>ориентир — красные ворота, въезд со двора</small></p>
+              <p class="contacts__item"><span>Телефон</span><a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+              <p class="contacts__item"><span>Режим</span>Пн–Сб 8:00–20:00, Вс 9:00–17:00</p>
+            </address>
+            <a href="tel:+79991234567" class="btn btn--primary btn--wide">Позвонить сейчас</a>
+          </div>
+          <div class="contacts__map">
+            <iframe title="Карта — СТО Гараж 47" src="https://www.openstreetmap.org/export/embed.html?bbox=37.6180%2C55.7510%2C37.6380%2C55.7610&layer=mapnik&marker=55.7560%2C37.6280" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a class="map-link" href="https://maps.google.com/?q=55.7560,37.6280" target="_blank" rel="noopener">Открыть в картах →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 СТО «Гараж 47»</p>
+      <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+    </div>
+  </footer>
+
+  <script>const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+
+burger.addEventListener('click', () => {
+  burger.classList.toggle('is-open');
+  nav.classList.toggle('is-open');
+});
+
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    burger.classList.remove('is-open');
+    nav.classList.remove('is-open');
+  });
+});
+  </script>
+</body>
+</html>
